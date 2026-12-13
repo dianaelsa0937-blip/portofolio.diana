@@ -1,0 +1,263 @@
+# portofolio.diana
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diana Elsa Juwita Nurfadilah | Portofolio</title>
+<meta name="description" content="Portofolio Diana Elsa Juwita Nurfadilah, mahasiswa Sistem Informasi Universitas Mandiri Subang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF9E4; --ink:#1E3D2F; --blue:#1F8A4C; --lime:#D2F27A; --pink:#FFA9BE; --soft:#D5EFC3;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background-color:var(--paper);background-image:radial-gradient(#C9E8B3 2px,transparent 2.5px);background-size:26px 26px;color:var(--ink);line-height:1.65;font-size:1.05rem;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.05}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:32px;letter-spacing:-.02em}
+section{padding:80px 0}
+
+/* Navigasi: pil melayang */
+.nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;background:var(--ink);border-radius:99px;padding:8px;display:flex;gap:2px;max-width:calc(100% - 24px);overflow-x:auto;box-shadow:0 8px 24px rgba(30,61,47,.35)}
+.nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:99px;font-size:.9rem;font-weight:500;white-space:nowrap}
+.nav a:hover{background:var(--lime);color:var(--ink)}
+
+/* Hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;padding:56px 0 110px}
+.hello{font-weight:700;margin-bottom:10px}
+.big{font-size:clamp(2.6rem,9.5vw,5.6rem);font-weight:800;letter-spacing:-.04em;color:var(--blue);line-height:1;overflow-wrap:anywhere}
+.lead{margin:26px 0;font-size:1.2rem;max-width:34ch}
+.chip{display:inline-block;background:var(--lime);padding:6px 16px;border-radius:99px;font-weight:700;font-size:.92rem;margin:0 8px 8px 0;border:2px solid var(--ink)}
+.chip.p{background:var(--pink)}
+
+/* Kartu mahasiswa (klik untuk membalik) */
+.flip{perspective:1000px;justify-self:center;width:100%;max-width:330px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;text-align:left;animation:swing 1.1s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 0}
+@keyframes swing{from{transform:rotate(-14deg) translateY(-60px);opacity:0}to{transform:rotate(3deg);opacity:1}}
+.flip{transform:rotate(3deg)}
+.inner{position:relative;aspect-ratio:3/4.4;transition:transform .7s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;border:3px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:10px 10px 0 var(--ink)}
+.front{background:#fff}
+.back{background:var(--blue);color:#fff;transform:rotateY(180deg);justify-content:center}
+.card-top{font-family:var(--display);font-size:.7rem;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.ph{position:relative;background:var(--soft);border:2px dashed var(--blue);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;padding:12px;overflow:hidden;color:var(--blue)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.front .ph{flex:1;border-style:solid}
+.card-name{font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.25}
+.card-sub{font-size:.88rem}
+.hint{font-size:.78rem;opacity:.7}
+.back dl{display:grid;gap:12px}
+.back dt{font-size:.78rem;opacity:.75}
+.back dd{margin:0;font-weight:700}
+
+/* Tentang */
+.statement{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,3.2vw,2.2rem);line-height:1.35;max-width:26em}
+.statement mark{background:var(--lime);padding:0 6px;border-radius:6px}
+.statement span.b{color:var(--blue)}
+
+
+/* Keahlian */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.sk{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.sk:nth-child(2){background:var(--lime)}.sk:nth-child(3){background:var(--soft)}
+.sk .ic{display:inline-block;font-size:2.4rem;line-height:1;margin-bottom:10px}
+.sk:hover .ic{animation:wiggle .6s ease-in-out}
+@keyframes wiggle{25%{transform:rotate(-14deg) scale(1.15)}75%{transform:rotate(14deg) scale(1.15)}}
+.sk h3{font-size:1.1rem;margin-bottom:8px}
+.sk p{margin-bottom:14px}
+.tg{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.tg li{background:var(--ink);color:#fff;padding:4px 14px;border-radius:99px;font-size:.9rem;font-weight:700}
+
+/* Proyek: map berkas yang bisa dibuka */
+.files{display:grid;gap:18px}
+details{background:#fff;border:3px solid var(--ink);border-radius:0 18px 18px 18px;position:relative;margin-top:22px}
+details::before{content:"";position:absolute;top:-22px;left:-3px;width:130px;height:22px;background:var(--blue);border:3px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0}
+summary{cursor:pointer;list-style:none;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--display);font-weight:800;font-size:1.1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:36px;height:36px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+details[open] summary::after{content:"\2212"}
+.detail{padding:0 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.detail .ph{aspect-ratio:16/10}
+.detail p{margin-bottom:12px}
+.detail a{font-weight:700;color:var(--blue)}
+
+/* Riwayat: seperti tiket */
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ticket{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px 22px 22px 28px;position:relative;border-left:14px solid var(--pink)}
+.ticket:nth-child(2n){border-left-color:var(--lime)}
+.ticket .yr{font-family:var(--display);font-weight:800;font-size:.85rem;color:var(--blue)}
+.ticket h3{font-size:1.05rem;margin:6px 0}
+
+/* Kontak */
+.contact{background:var(--ink);color:#fff;padding:90px 0 130px;border-radius:40px 40px 0 0}
+.contact h2{color:var(--lime);font-size:clamp(2rem,7vw,4.5rem)}
+.mail{display:inline-block;font-family:var(--display);font-size:clamp(1rem,3vw,1.7rem);font-weight:500;border-bottom:4px solid var(--pink);text-decoration:none;margin-bottom:28px;word-break:break-all}
+.links{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+.links a{display:inline-block;border:2px solid #fff;border-radius:99px;padding:8px 20px;text-decoration:none;font-weight:700}
+.links a:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.copy{margin-top:48px;opacity:.7;font-size:.9rem}
+
+
+/* Elemen bergerak */
+.hero{position:relative}
+.hero>div,.hero>.flip{position:relative;z-index:1}
+.hero>.floaty{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.floaty span{position:absolute;font-size:var(--s,2rem);animation:bob var(--t,4s) ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-24px) rotate(10deg)}}
+.marquee{overflow:hidden;background:var(--ink);color:var(--lime);border-radius:99px;padding:12px 0;margin:8px 0 0;transform:rotate(-1deg);font-weight:700;white-space:nowrap}
+.track{display:inline-block;animation:slide 22s linear infinite}
+.track span{margin:0 18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.mascot{position:fixed;right:16px;bottom:84px;z-index:11;border:0;background:none;cursor:pointer;font-size:3rem;line-height:1;animation:hop 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-16px) scale(.95,1.06)}60%{transform:translateY(0) scale(1.08,.92)}}
+.bubble{position:fixed;right:16px;bottom:148px;z-index:11;background:#fff;border:3px solid var(--ink);border-radius:16px 16px 4px 16px;padding:8px 14px;font-weight:700;font-size:.92rem;max-width:210px;opacity:0;transform:scale(.8);transform-origin:100% 100%;transition:.25s;pointer-events:none}
+.bubble.show{opacity:1;transform:scale(1)}
+.pop{position:fixed;z-index:12;font-size:1.6rem;pointer-events:none;animation:rise 1.4s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--x),-170px) rotate(var(--r));opacity:0}}
+
+@media (max-width:800px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .detail{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .flip,.floaty span,.track,.mascot,.sk:hover .ic{animation:none}.inner,.bubble{transition:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <a href="#atas">Beranda</a><a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#proyek">Proyek</a><a href="#riwayat">Riwayat</a><a href="#kontak">Kontak</a>
+</nav>
+
+<main id="atas">
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="floaty" aria-hidden="true">
+      <span style="left:4%;top:8%;--s:2.2rem;--d:0s">&#127807;</span>
+      <span style="left:46%;top:4%;--s:1.6rem;--d:.8s;--t:3.4s">&#10024;</span>
+      <span style="left:88%;top:10%;--s:2rem;--d:1.2s">&#127808;</span>
+      <span style="left:38%;top:80%;--s:2.4rem;--d:.4s;--t:5s">&#127793;</span>
+      <span style="left:92%;top:70%;--s:1.8rem;--d:1.6s;--t:3.6s">&#128154;</span>
+      <span style="left:2%;top:72%;--s:1.7rem;--d:2s;--t:4.4s">&#129419;</span>
+    </div>
+    <div>
+      <p class="hello">Halo, namaku &#127807;</p>
+      <h1 class="big">Diana<br>Elsa<br>Juwita<br>Nurfadilah</h1>
+      <p class="lead">Mahasiswa Sistem Informasi yang suka merapikan hal-hal berantakan, dari data sampai tampilan.</p>
+      <span class="chip">&#127793; Sistem Informasi</span><span class="chip p">&#127808; Universitas Mandiri Subang</span>
+    </div>
+
+    <!-- KARTU MAHASISWA: klik untuk membalik. Foto: foto/profil.jpg -->
+    <button class="flip" id="kartu" aria-pressed="false" aria-label="Balik kartu mahasiswa Diana Elsa Juwita Nurfadilah">
+      <div class="inner">
+        <div class="face front">
+          <div class="card-top"><span>KARTU MAHASISWA</span><span>2026</span></div>
+          <div class="ph"><img src="profil.jpg" alt="Foto Diana Elsa Juwita Nurfadilah" onerror="this.remove()"><span>Taruh foto profilmu di sini<br><small>profil.jpg</small></span></div>
+          <div><div class="card-name">DIANA ELSA JUWITA NURFADILAH</div><div class="card-sub">Sistem Informasi · Univ. Mandiri Subang</div></div>
+          <div class="hint">Klik kartu untuk membalik</div>
+        </div>
+        <div class="face back">
+          <dl>
+            <div><dt>Tempat, tanggal lahir</dt><dd>subang,09 maret 2007</dd></div>
+            <div><dt>Domisili</dt><dd>Subang, Jawa Barat</dd></div>
+            <div><dt>Fokus belajar</dt><dd>Web, basis data, analisis sistem</dd></div>
+          </dl>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>&#127793; aku masih belajar</span><span>&#128154; semangat terus</span><span>&#127807; satu langkah lebih maju</span><span>&#10024; yuk berkembang</span><span>&#127793; aku masih belajar</span><span>&#128154; semangat terus</span><span>&#127807; satu langkah lebih maju</span><span>&#10024; yuk berkembang</span></div></div>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <h2>Sedikit tentang aku</h2>
+    <p class="statement">Hai, aku Diana! Mahasiswa Sistem Informasi di Universitas Mandiri Subang. <mark>Aku masih belajar</mark>, jadi belum sempurna, tapi aku senang mencoba hal baru, dari merapikan data sampai membuat tampilan web. Setiap proyek kecil adalah <span class="b">satu langkah lebih maju</span> buatku.</p>
+  </section>
+
+  <!-- KEAHLIAN: ganti sesuai kemampuanmu -->
+  <section id="keahlian">
+    <h2>Keahlian</h2>
+    <div class="skills">
+      <div class="sk"><span class="ic" aria-hidden="true">&#127760;</span><h3>Pemrograman web</h3><p>Membuat halaman website yang rapi dan nyaman dibuka di HP maupun laptop.</p><ul class="tg"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+      <div class="sk"><span class="ic" aria-hidden="true">&#128187;</span><h3>Aplikasi &amp; sistem</h3><p>Terbiasa memakai Windows untuk belajar dan mengerjakan tugas sehari-hari.</p><ul class="tg"><li>Windows</li></ul></div>
+      <div class="sk"><span class="ic" aria-hidden="true">&#128736;&#65039;</span><h3>Perangkat lunak</h3><p>Alat yang kupakai untuk menulis kode dan menyimpan proyek.</p><ul class="tg"><li>GitHub</li><li>VS Code</li></ul></div>
+    </div>
+  </section>
+
+  <!-- PROYEK: ganti isi tiap berkas dengan proyekmu -->
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <div class="files">
+      <details open>
+        <summary>Kalkulator web</summary>
+        <div class="detail">
+          <div class="ph"><img src="foto.kalkulator.jpeg" alt="Tampilan kalkulator" onerror="this.remove()"><span>Screenshot proyek<br><small>foto.kalkulator.jpeg</small></span></div>
+          <div><p>Kalkulator berbasis web untuk perhitungan dasar: tambah, kurang, kali, dan bagi, dengan tampilan sederhana yang nyaman dipakai di HP maupun laptop.</p><p>HTML · CSS · JavaScript</p><a href="kalkulator.html">Lihat proyek</a></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- RIWAYAT: ganti nama sekolah, tahun, organisasi -->
+  <section id="riwayat">
+    <h2>Perjalanan sejauh ini</h2>
+    <div class="tickets">
+      <div class="ticket"><div class="yr">2026 - sekarang</div><h3>Universitas Mandiri Subang</h3><p>S1 Sistem Informasi</p></div>
+      <div class="ticket"><div class="yr">2023 - 2026</div><h3>SMK Bina Nusantara</h3><p>Teknik Komputer dan Jaringan</p></div>
+      <div class="ticket"><div class="yr">2020 - 2023</div><h3>Mts Tanjung Siang</h3><p>Pendidikan menengah pertama</p></div>
+      <div class="ticket"><div class="yr">2017 - 2020</div><h3>SDN Negeri Nagrak</h3><p>Pendidikan Sekolah Dasar</p></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- KONTAK -->
+<section class="contact" id="kontak">
+  <div class="wrap">
+    <h2>Yuk ngobrol! &#127811;</h2>
+    <a class="mail" href="mailto:dianaelsa0937@gmail.com">dianaelsa0937@gmail.com</a>
+    <ul class="links">
+      <li><a href="https://www.instagram.com/dianaelsa937?dmpr=c2xnMjhueWo2bWcx">Instagram</a></li>
+      <li><a href="https://github.com/dianaelsa0937-blip">GitHub</a></li>
+    </ul>
+    <p class="copy">&copy; <span id="th">2026</span> Diana Elsa Juwita Nurfadilah</p>
+  </div>
+</section>
+</main>
+
+<div class="bubble" id="bubble" role="status"></div>
+<button class="mascot" id="maskot" aria-label="Sapa maskot katak">&#128056;</button>
+
+<script>
+const k=document.getElementById("kartu");
+k.addEventListener("click",()=>{const on=k.classList.toggle("on");k.setAttribute("aria-pressed",on)});
+
+const m=document.getElementById("maskot"),b=document.getElementById("bubble");
+const kata=["Halo! Selamat datang \u{1F44B}","Semangat belajar! \u{1F331}","Scroll terus ya, ada proyeknya \u{1F33F}","Kartu di atas bisa dibalik lho \u{1F49A}","Kwek kwek! \u{1F438}"];
+const em=["\u{1F33F}","\u{1F49A}","\u2728","\u{1F340}","\u{1F331}","\u{1F338}"];
+let i=0,tm;
+m.addEventListener("click",()=>{
+  b.textContent=kata[i++%kata.length];b.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>b.classList.remove("show"),2600);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const r=m.getBoundingClientRect();
+  for(let n=0;n<8;n++){const e=document.createElement("span");e.className="pop";e.textContent=em[Math.floor(Math.random()*em.length)];
+    e.style.left=(r.left+r.width/2-12)+"px";e.style.top=(r.top)+"px";
+    e.style.setProperty("--x",(Math.random()*160-80)+"px");e.style.setProperty("--r",(Math.random()*120-60)+"deg");
+    document.body.appendChild(e);setTimeout(()=>e.remove(),1400);}
+});
+document.getElementById("th").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
