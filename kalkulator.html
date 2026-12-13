@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Hijau</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e4f3df, #a8d99e);
+}
+
+.calculator {
+    width: 440px;
+    padding: 27px;
+    border: 2px solid #719779;
+    border-radius: 28px;
+    background: rgba(245, 255, 240, 0.75);
+    box-shadow: 0 12px 25px rgba(50, 90, 50, 0.18);
+}
+
+.display {
+    width: 100%;
+    height: 96px;
+    margin-bottom: 22px;
+    padding: 15px;
+    border: 2px solid #91b89b;
+    border-radius: 16px;
+    background: white;
+    color: #254c35;
+    text-align: right;
+    font-size: 36px;
+    outline: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+}
+
+button {
+    height: 80px;
+    border: none;
+    border-radius: 16px;
+    background: #f5faef;
+    color: #254c35;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(50, 90, 50, 0.12);
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(0.94);
+    transform: translateY(-2px);
+}
+
+.operator {
+    background: #70b77e;
+    color: white;
+}
+
+.clear {
+    background: #ed9095;
+    color: white;
+}
+
+.delete {
+    background: #f1cf79;
+}
+
+.equal {
+    background: #347c50;
+    color: white;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+@media (max-width: 480px) {
+    .calculator {
+        width: 90%;
+        padding: 18px;
+    }
+
+    button {
+        height: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <input type="text" class="display"
+    id="display" value="0" readonly>
+
+    <div class="buttons">
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="delete" onclick="deleteNumber()">⌫</button>
+        <button class="operator" onclick="percentage()">%</button>
+        <button class="operator" onclick="chooseOperator('/')">÷</button>
+
+        <button onclick="addNumber('7')">7</button>
+        <button onclick="addNumber('8')">8</button>
+        <button onclick="addNumber('9')">9</button>
+        <button class="operator" onclick="chooseOperator('*')">×</button>
+
+        <button onclick="addNumber('4')">4</button>
+        <button onclick="addNumber('5')">5</button>
+        <button onclick="addNumber('6')">6</button>
+        <button class="operator" onclick="chooseOperator('-')">−</button>
+
+        <button onclick="addNumber('1')">1</button>
+        <button onclick="addNumber('2')">2</button>
+        <button onclick="addNumber('3')">3</button>
+        <button class="operator" onclick="chooseOperator('+')">+</button>
+
+        <button class="zero" onclick="addNumber('0')">0</button>
+        <button onclick="addDecimal()">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+    </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+let firstNumber = null;
+let operator = null;
+let waitingForSecond = false;
+
+function addNumber(number) {
+    if (display.value === "Error") clearDisplay();
+
+    if (waitingForSecond) {
+        display.value = number;
+        waitingForSecond = false;
+    } else {
+        display.value =
+            display.value === "0"
+            ? number
+            : display.value + number;
+    }
+}
+
+function addDecimal() {
+    if (waitingForSecond) {
+        display.value = "0.";
+        waitingForSecond = false;
+        return;
+    }
+
+    if (!display.value.includes(".")) {
+        display.value += ".";
+    }
+}
+
+function chooseOperator(nextOperator) {
+    const inputValue = parseFloat(display.value);
+
+    if (isNaN(inputValue)) return;
+
+    if (operator && !waitingForSecond) {
+        calculate();
+    }
+
+    firstNumber = parseFloat(display.value);
+    operator = nextOperator;
+    waitingForSecond = true;
+}
+
+function calculate() {
+    if (operator === null || waitingForSecond) return;
+
+    const secondNumber = parseFloat(display.value);
+    let result;
+
+    switch (operator) {
+        case "+":
+            result = firstNumber + secondNumber;
+            break;
+
+        case "-":
+            result = firstNumber - secondNumber;
+            break;
+
+        case "*":
+            result = firstNumber * secondNumber;
+            break;
+
+        case "/":
+            if (secondNumber === 0) {
+                display.value = "Error";
+                operator = null;
+                firstNumber = null;
+                waitingForSecond = true;
+                return;
+            }
+            result = firstNumber / secondNumber;
+            break;
+    }
+
+    display.value = String(Number(result.toPrecision(12)));
+
+    firstNumber = null;
+    operator = null;
+    waitingForSecond = true;
+}
+
+function percentage() {
+    if (display.value !== "Error") {
+        display.value = String(parseFloat(display.value) / 100);
+    }
+}
+
+function deleteNumber() {
+    if (display.value === "Error" || display.value.length === 1) {
+        display.value = "0";
+    } else {
+        display.value = display.value.slice(0, -1);
+    }
+}
+
+function clearDisplay() {
+    display.value = "0";
+    firstNumber = null;
+    operator = null;
+    waitingForSecond = false;
+}
+</script>
+
+</body>
+</html>
